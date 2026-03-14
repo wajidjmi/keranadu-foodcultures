@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Cultures - Songs of the Foragers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+      integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+      crossorigin="anonymous"
+    />
+    <style>
+      * {
+        transition: all 0.3s ease-in-out;
+      }
+
+      html {
+        font-family: "Raleway", sans-serif !important;
+        position: relative;
+        min-height: 100%;
+      }
+
+      body {
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      a {
+        text-decoration: none !important;
+      }
+
+      /* ========== NAVBAR ========== */
+      nav {
+        padding: 15px 0;
+      }
+
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .switch .en,
+      .switch .hi {
+        font-family: "Raleway", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .check {
+        position: relative;
+        width: 50px;
+        height: 20px;
+        -webkit-appearance: none;
+        appearance: none;
+        outline: none;
+        cursor: pointer;
+      }
+
+      .check:before {
+        content: "";
+        width: 50px;
+        height: 20px;
+        position: absolute;
+        background-color: #333;
+        border-radius: 20px;
+        top: 0;
+        left: 0;
+      }
+
+      .check:checked:before {
+        background: #9b613b;
+      }
+
+      .check:after {
+        content: "";
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        background-color: #fff;
+        border-radius: 20px;
+        transition: 0.25s;
+        border: 2px solid #333;
+        box-sizing: border-box;
+        top: 0;
+        left: 0;
+      }
+
+      .check:checked:after {
+        left: 25px;
+        border: 2px solid #9b613b;
+      }
+
+      /* ========== MAIN CONTENT ========== */
+      .songs-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 30px 40px 80px;
+        font-family: "Raleway", sans-serif;
+        position: relative;
+        overflow: hidden;
+        text-align: left;
+        flex: 1;
+      }
+
+      .songs-page .page-label {
+        font-size: 14px;
+        color: #888;
+        margin-bottom: 10px;
+      }
+
+      .songs-page .section-title {
+        font-family: "PT Serif", "Georgia", serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: #c2185b;
+        margin-bottom: 5px;
+        text-align: left;
+      }
+
+      .songs-page .title-divider {
+        border: none;
+        border-top: 2px solid #9b613b;
+        margin: 10px 0 30px 0;
+        width: 100%;
+      }
+
+      .songs-content-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      /* Working Paper Cover Card */
+      .songs-image-col {
+        flex: 0 0 280px;
+        max-width: 280px;
+      }
+
+      .paper-cover {
+        border: 4px solid #c2185b;
+        background: #bcc7d4;
+        padding: 20px 18px;
+        text-align: center;
+        font-family: "Raleway", sans-serif;
+        display: block;
+        color: #333;
+        cursor: pointer;
+        transition: box-shadow 0.3s;
+      }
+
+      .paper-cover:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        color: #333;
+      }
+
+      .paper-cover .issn-line {
+        font-size: 9px;
+        color: #555;
+        margin-bottom: 15px;
+      }
+
+      .paper-cover .apu-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 30px;
+      }
+
+      .paper-cover .apu-logo .logo-icon {
+        width: 30px;
+        height: 30px;
+        background: #2e5c8a;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .paper-cover .apu-logo .logo-text {
+        font-size: 13px;
+        font-weight: 700;
+        color: #2e5c8a;
+        text-align: left;
+        line-height: 1.2;
+      }
+
+      .paper-cover .paper-number {
+        font-size: 13px;
+        color: #444;
+        margin-bottom: 2px;
+      }
+
+      .paper-cover .research-area {
+        font-size: 13px;
+        color: #444;
+        margin-bottom: 25px;
+      }
+
+      .paper-cover .paper-title-block {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 12px 8px;
+        margin-bottom: 20px;
+      }
+
+      .paper-cover .paper-title-block h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #222;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .paper-cover .authors {
+        font-size: 12px;
+        color: #444;
+        line-height: 1.5;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .paper-cover .paper-date {
+        font-size: 12px;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      .paper-cover .university-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #2e5c8a;
+      }
+
+      /* Right text column */
+      .songs-text-col {
+        flex: 1;
+        min-width: 280px;
+      }
+
+      .songs-text-col p {
+        font-family: "PT Serif", "Georgia", serif;
+        font-size: 17px;
+        line-height: 1.8;
+        color: #333;
+        text-align: justify;
+        margin-bottom: 15px;
+      }
+
+      .songs-text-col .pdf-link {
+        font-size: 14px;
+        color: #555;
+        word-break: break-all;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .songs-text-col .pdf-link a {
+        color: #555;
+      }
+
+      .songs-text-col .exhibit-note {
+        font-family: "PT Serif", "Georgia", serif;
+        font-size: 17px;
+        line-height: 1.8;
+        color: #333;
+      }
+
+      .songs-text-col .exhibit-note a {
+        color: #1a73e8;
+        text-decoration: underline !important;
+      }
+
+      /* Diagonal magenta stripe at bottom-right */
+      /* .songs-page::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        right: -80px;
+        width: 300px;
+        height: 60px;
+        background: #c2185b;
+        transform: rotate(-35deg);
+        z-index: 0;
+      } */
+
+      /* Bottom divider line */
+      .songs-bottom-divider {
+        border: none;
+        border-top: 2px solid #9b613b;
+        margin: 40px 0 20px 0;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ========== FOOTER ========== */
+      .footer-04 {
+        background: #9b613b;
+        padding: 10px 0;
+      }
+
+      .footer-container {
+        padding-left: 120px;
+        padding-right: 120px;
+      }
+
+      .footer-container h6 {
+        color: #f5f5f5;
+      }
+
+      .footer-04 h2 {
+        font-size: 26px;
+        color: white;
+      }
+
+      .footer-04 a {
+        text-decoration: none !important;
+        color: white;
+      }
+
+      .footer-heading {
+        padding-top: 50px;
+      }
+
+      .footer-image {
+        padding: 15px;
+        max-height: 115px;
+        width: auto;
+      }
+
+      .image-dbl img {
+        padding-block: 25px;
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 1024px) {
+        .footer-container {
+          padding-left: 30px;
+          padding-right: 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .songs-page {
+          padding: 20px 20px 80px;
+        }
+
+        .songs-content-row {
+          flex-direction: column;
+          gap: 25px;
+        }
+
+        .songs-image-col {
+          flex: 0 0 auto;
+          max-width: 100%;
+          text-align: center;
+        }
+
+        .paper-cover {
+          max-width: 280px;
+          margin: 0 auto;
+        }
+
+        .songs-page .section-title {
+          font-size: 26px;
+        }
+
+        .songs-text-col p {
+          font-size: 15px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .footer-container {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+
+        .footer-image {
+          padding: 10px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== HEADER / NAVBAR ========== -->
+    <nav>
+      <div class="row">
+        <div class="col-lg-12 text-center center">
+          <div class="row">
+            <div class="col-lg-4"></div>
+            <!-- <div class="col-lg-4">
+              <center>
+                <div class="switch">
+                  <span class="en">English</span>
+                  <input
+                    type="checkbox"
+                    class="check"
+                    onclick="languageSwitch()"
+                    id="languageToggle"
+                  />
+                  <span class="hi">हिंदी</span>
+                </div>
+              </center>
+            </div> -->
+            <div class="col-lg-4"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="songs-page">
+      <!-- <p class="page-label">(new webpage)</p> -->
+
+      <h1 class="section-title">Songs of the foragers</h1>
+      <hr class="title-divider" />
+
+      <div class="songs-content-row">
+        <!-- Left: Working Paper Cover -->
+        <div class="songs-image-col">
+          <a
+            href="https://publications.azimpremjiuniversity.edu.in/5968/1/APU%20251232%20Working%20Paper%20Series%2027%20Col%2029%20JAN%202025.pdf"
+            target="_blank"
+            class="paper-cover"
+          >
+            <div class="issn-line">
+              ISSN 2455-5886 | Azim Premji University, Working Paper
+            </div>
+            <div class="apu-logo">
+              <div class="logo-icon"><span>AP</span></div>
+              <div class="logo-text">Azim Premji<br />University</div>
+            </div>
+            <div class="paper-number">Working Paper No. 27</div>
+            <div class="research-area">Research Area: Development</div>
+            <div class="paper-title-block">
+              <h3>
+                Fond Recollections, Bittersweet Memories, or Markers of a
+                Forgotten Past? Uncultivated Foods in Rural Chintamani,
+                Karnataka
+              </h3>
+            </div>
+            <div class="authors">
+              Adithya Pradyumna,<br />
+              Sudha Nagavarapu, Sorappalli<br />
+              M Chandrashekar, Shashiraj<br />
+              Haratale, Muskan Babajan and<br />
+              Communities of Chintamani
+            </div>
+            <div class="paper-date">January 2025</div>
+            <div class="university-name">Azim Premji University</div>
+          </a>
+        </div>
+
+        <!-- Right: Description Text -->
+        <div class="songs-text-col">
+          <p>
+            Are uncultivated foods, foraged by marginalised communities,
+            remembered fondly? Or are they markers of a bittersweet past, set
+            aside swiftly in favour of mainstream foods? Research conducted in
+            rural Chintamani (Karnataka) in the dry Deccan plateau revealed
+            numerous stories of deprivation and innovation, of the thrill of the
+            hunt and the shame of seeking leftovers. These stories were woven
+            into songs, composed and set to tune by two members of the research
+            team. Click on the image to the left to read about the research and
+            findings.
+          </p>
+
+          <!-- <span class="pdf-link">
+            (image link -
+            <a
+              href="https://publications.azimpremjiuniversity.edu.in/5968/1/APU%2020251232%20Working%20Paper%20Series%2027%20Col%2029%20JAN%202025.pdf"
+              target="_blank"
+              >https://publications.azimpremjiuniversity.edu.in/5968/1/APU%2020251232%20Working%20Paper%20Series%2027%20Col%2029%20JAN%202025.pdf</a
+            >)
+          </span> -->
+
+          <p class="exhibit-note">
+            An exhibit of songs, stories and photos from the research is on
+            display at the
+            <a href="https://bengaluru.sciencegallery.com/" target="_blank"
+              >Science Gallery</a
+            >, Bengaluru. Videos and audio recordings are available
+            <a href="#" target="_blank">here</a>.
+          </p>
+        </div>
+      </div>
+
+      <hr class="songs-bottom-divider" />
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer-04">
+      <div class="footer-container">
+        <div class="row">
+          <div class="col-lg-3">
+            <h2 class="footer-heading">
+              <a href="#" class="logo">Recovering Food Narratives</a>
+            </h2>
+          </div>
+          <div class="col-lg-6 text-center center">
+            <img src="images/iiitb.png" class="iitdl footer-image" />
+            <img src="images/wai.png" class="wai footer-image" />
+            <img src="images/iit.png" class="iitbl footer-image" />
+            <div class="row">
+              <div class="col-lg-12 text-center center">
+                <h6>
+                  Researched and curated by: <br />IIT Delhi, Sangtin, IIIT
+                  Bangalore
+                </h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 text-center center">
+            <div class="image-dbl">
+              <img src="images/designbekulogo.png" class="dbl footer-image" />
+            </div>
+            <div class="row">
+              <div class="col-lg-12 text-center center">
+                <h6 class="dbl-text">
+                  Designed and developed by: <br />Design Beku
+                </h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script>
+      function languageSwitch() {
+        var toggle = document.getElementById("languageToggle");
+        // Language switch placeholder - can be extended for Hindi content
+      }
+    </script>
+  </body>
+</html>
