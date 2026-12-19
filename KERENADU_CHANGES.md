@@ -12,7 +12,7 @@ Code: a single static page, `index.html` (Bootstrap 4 + inline CSS), with footer
 | 3 | Audio/video recordings link → `https://calorie.scigalleryblr.org/exhibition?e=songs-of-the-foragers` | Done | Was `href="#"`. |
 | 4 | Title → "Songs of the Foragers - Food Cultures of Kerenadu" | Done | Changed both `<title>` and the `<h1>`. |
 | 5 | Footer = main page footer | Done | Heading is "The Cultures of Food", linking to https://foodcultures.iitd.ac.in/. Logos unchanged. |
-| 6 | Photos | Done | All 18 photos from the Drive folder are added, optimised as responsive WebP. |
+| 6 | Photos | Done | 16 photos placed as in the Google Doc layout, optimised as responsive WebP. |
 
 ## Page structure (from the Google Doc)
 1. **Kerenadu**: introduction to the land of lakes.
@@ -20,22 +20,22 @@ Code: a single static page, `index.html` (Bootstrap 4 + inline CSS), with footer
 3. **Photo essay**: 6 captioned photo blocks.
 
 ## Photos
-All 18 photos from the Drive folder are in `images/photos/` as `<name>-<width>.webp`:
+The photos used in the Google Doc are in `images/photos/` as `<name>-<width>.webp`:
 - Each photo has 3 widths (800 / 1400 / 2000 px, never above the original). The browser picks one from `srcset`/`sizes`, so retina screens get sharp images and phones download small ones.
 - WebP quality 82 with sharp YUV and stripped metadata. All sources were sRGB, so colours are unchanged.
-- Originals totalled 63 MB. A desktop visit downloads roughly 2–4 MB; a phone downloads less.
-- Layout: justified rows. Each photo keeps its own aspect ratio and photos in a row share one height, so nothing is cropped. On phones, rows stack, except the berries row, which stays left to right to match its caption.
+- A desktop visit downloads roughly 2–4 MB of photos; a phone downloads less.
+- Layout follows the Google Doc (screenshot of 2026-12-19): simple rows plus collages for the crab, field and hills blocks. Collage column widths are derived from the photos' aspect ratios, so cells fill with little or no cropping. Captions are centred, as in the doc. On phones everything stacks, except the berries row, which stays left to right to match its caption.
 
-| Caption block | Photos (left to right) |
-|---------------|------------------------|
-| Pastoralism | Shepherd-landscape, Shepherd |
+| Caption block | Layout as in the doc |
+|---------------|----------------------|
+| Pastoralism | Shepherd (portrait), Shepherd-landscape |
 | Quail trap / fish basket | Narayansami-hunter, Fishing-basket |
-| Crabs | Crab-landscape, Crab, Fishing-cleaning |
-| Fallow field | Foraging greens (wide); Lady with greens, Greens, Tubers |
-| Kaivara Hill | Hills-2-2, Muniyappa-Kadiramma; Hills-Berries, Hills-cactus |
+| Crabs | Crab-landscape (tall, left); Crab with the caption beneath it (right) |
+| Fallow field | Greens over Lady with greens (left); Foraging greens (large, right) |
+| Kaivara Hill | Hills-2-2 over Hills-cactus + Hills-Berries (left); Muniyappa-Kadiramma (tall, right) |
 | Wild fruits | Berries-Udapakayi, Berries-Majjigehannu, Berries-belinahannu |
 
-To confirm with the client: Fishing-cleaning was placed with the crab trip ("this trip is more fruitful"), and Tubers with the fallow-field block.
+`Fishing-cleaning.jpg` and `Tubers.jpg` were in the Drive folder but not in the doc, so they are not used.
 
 To add or replace a photo: create the WebP sizes with `cwebp -q 82 -m 6 -sharp_yuv -metadata none -resize <width> 0 in.jpg -o images/photos/<name>-<width>.webp`, then copy an existing `<figure>` block in `index.html` and update `--ar` (width ÷ height), `srcset`, `width`/`height` and `alt`.
 

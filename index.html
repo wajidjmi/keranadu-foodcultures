@@ -365,6 +365,66 @@
 
       .photo-story p {
         margin-top: 15px;
+        text-align: center;
+      }
+
+      /* Collages from the Google Doc. Column widths are derived from the
+         photos' aspect ratios so cells fill with little or no cropping */
+      .mosaic {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .mosaic figure {
+        margin: 0;
+        background: #f1ebe6;
+        overflow: hidden;
+        aspect-ratio: var(--ar);
+      }
+
+      .mosaic img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Crabs: tall photo left, photo + caption right */
+      .mosaic-crab {
+        grid-template-columns: 342fr 666fr;
+        grid-template-areas: "pond side";
+        align-items: start;
+      }
+
+      .mosaic-crab .mosaic-side {
+        grid-area: side;
+      }
+
+      .mosaic-crab .mosaic-side p {
+        margin-bottom: 0;
+      }
+
+      /* Field: two stacked photos left, large photo right */
+      .mosaic-field {
+        grid-template-columns: 330fr 678fr;
+        grid-template-areas:
+          "a c"
+          "b c";
+      }
+
+      /* Hills: wide photo over two small ones, tall photo right */
+      .mosaic-hills {
+        grid-template-columns: 294.5fr 294.5fr 407fr;
+        grid-template-areas:
+          "a a d"
+          "b c d";
+      }
+
+      /* Photos spanning rows take the height of their neighbours */
+      .mosaic-field figure[style*="grid-area: c"],
+      .mosaic-hills figure[style*="grid-area: d"] {
+        aspect-ratio: auto;
       }
 
       /* Bottom divider line */
@@ -451,10 +511,13 @@
 
         .songs-text-col p,
         .songs-text-col .exhibit-note,
-        .kn-intro p,
-        .photo-story p {
+        .kn-intro p {
           font-size: 15px;
           text-align: left;
+        }
+
+        .photo-story p {
+          font-size: 15px;
         }
 
         .section-divider {
@@ -475,6 +538,22 @@
 
         .photo-row.keep {
           gap: 6px;
+        }
+
+        .mosaic,
+        .mosaic-crab,
+        .mosaic-field,
+        .mosaic-hills {
+          grid-template-columns: 1fr;
+          grid-template-areas: none;
+        }
+
+        .mosaic figure,
+        .mosaic-crab .mosaic-side,
+        .mosaic-field figure[style*="grid-area: c"],
+        .mosaic-hills figure[style*="grid-area: d"] {
+          grid-area: auto !important;
+          aspect-ratio: var(--ar);
         }
       }
 
@@ -622,29 +701,30 @@
 
       <!-- ===== Section 3: Photo essay ===== -->
       <!-- Photos: images/photos/<name>-<width>.webp (800/1400/2000px) -->
+      <!-- Layout follows the Google Doc -->
       <section class="photo-essay">
         <div class="photo-story">
           <div class="photo-row">
-            <figure style="--ar: 1.4993">
-              <img
-                src="images/photos/pastoralism-landscape-800.webp"
-                srcset="images/photos/pastoralism-landscape-800.webp 800w, images/photos/pastoralism-landscape-1400.webp 1400w, images/photos/pastoralism-landscape-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 69vw, 698px"
-                width="2000"
-                height="1334"
-                alt="Grassland and a pond in Kerenadu, with animals grazing in the distance"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
             <figure style="--ar: 0.6667">
               <img
                 src="images/photos/pastoralism-shepherd-800.webp"
                 srcset="images/photos/pastoralism-shepherd-800.webp 800w, images/photos/pastoralism-shepherd-1400.webp 1400w, images/photos/pastoralism-shepherd-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 31vw, 310px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 30vw, 310px"
                 width="2000"
                 height="3000"
                 alt="A shepherd standing in a grassland"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/pastoralism-landscape-800.webp"
+                srcset="images/photos/pastoralism-landscape-800.webp 800w, images/photos/pastoralism-landscape-1400.webp 1400w, images/photos/pastoralism-landscape-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 68vw, 698px"
+                width="2000"
+                height="1334"
+                alt="Grassland and a pond in Kerenadu, with animals grazing in the distance"
                 loading="lazy"
                 decoding="async"
               />
@@ -663,7 +743,7 @@
               <img
                 src="images/photos/quail-trap-800.webp"
                 srcset="images/photos/quail-trap-800.webp 800w, images/photos/quail-trap-1400.webp 1400w, images/photos/quail-trap-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 69vw, 697px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 68vw, 697px"
                 width="2000"
                 height="1334"
                 alt="Narayanaswamy holding his quail trap"
@@ -675,7 +755,7 @@
               <img
                 src="images/photos/fish-basket-800.webp"
                 srcset="images/photos/fish-basket-800.webp 800w, images/photos/fish-basket-1400.webp 1400w, images/photos/fish-basket-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 31vw, 311px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 30vw, 311px"
                 width="2000"
                 height="2996"
                 alt="A child playing with a basket once used to trap small fish"
@@ -692,12 +772,12 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-row">
-            <figure style="--ar: 0.6667">
+          <div class="mosaic mosaic-crab">
+            <figure style="--ar: 0.6667; grid-area: pond">
               <img
                 src="images/photos/crab-pond-800.webp"
                 srcset="images/photos/crab-pond-800.webp 800w, images/photos/crab-pond-1400.webp 1400w, images/photos/crab-pond-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 18vw, 181px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 34vw, 342px"
                 width="2000"
                 height="3000"
                 alt="A pond in Kerenadu, with someone searching along its edge"
@@ -705,70 +785,34 @@
                 decoding="async"
               />
             </figure>
-            <figure style="--ar: 1.4993">
-              <img
-                src="images/photos/crab-800.webp"
-                srcset="images/photos/crab-800.webp 800w, images/photos/crab-1400.webp 1400w, images/photos/crab-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 41vw, 407px"
-                width="2000"
-                height="1334"
-                alt="Hands holding a small crab"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <figure style="--ar: 1.4993">
-              <img
-                src="images/photos/fish-cleaning-800.webp"
-                srcset="images/photos/fish-cleaning-800.webp 800w, images/photos/fish-cleaning-1400.webp 1400w, images/photos/fish-cleaning-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 41vw, 407px"
-                width="2000"
-                height="1334"
-                alt="Hands cleaning a freshly caught fish on a rock"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+            <div class="mosaic-side">
+              <figure style="--ar: 1.4993">
+                <img
+                  src="images/photos/crab-800.webp"
+                  srcset="images/photos/crab-800.webp 800w, images/photos/crab-1400.webp 1400w, images/photos/crab-2000.webp 2000w"
+                  sizes="(max-width: 600px) 100vw, (max-width: 1100px) 65vw, 666px"
+                  width="2000"
+                  height="1334"
+                  alt="Hands holding a small crab"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <p>
+              Crabs are prized for their taste, but are hard to locate. Sanjay
+              remembers entire days searching unsuccessfully for these arachnids -
+              this trip is more fruitful.
+              </p>
+            </div>
           </div>
-          <p>
-            Crabs are prized for their taste, but are hard to locate. Sanjay
-            remembers entire days searching unsuccessfully for these arachnids -
-            this trip is more fruitful.
-          </p>
         </div>
         <div class="photo-story">
-          <div class="photo-row">
-            <figure style="--ar: 1.4993">
-              <img
-                src="images/photos/fallow-field-800.webp"
-                srcset="images/photos/fallow-field-800.webp 800w, images/photos/fallow-field-1400.webp 1400w, images/photos/fallow-field-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 100vw, 1020px"
-                width="2000"
-                height="1334"
-                alt="Venkatalakshmamma foraging in a ploughed field"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-          </div>
-          <div class="photo-row">
-            <figure style="--ar: 1.4993">
-              <img
-                src="images/photos/greens-pouch-800.webp"
-                srcset="images/photos/greens-pouch-800.webp 800w, images/photos/greens-pouch-1400.webp 1400w, images/photos/greens-pouch-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 332px"
-                width="2000"
-                height="1334"
-                alt="Venkatalakshmamma filling her makeshift pouch with wild greens"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <figure style="--ar: 1.4993">
+          <div class="mosaic mosaic-field">
+            <figure style="--ar: 1.4993; grid-area: a">
               <img
                 src="images/photos/wild-greens-800.webp"
                 srcset="images/photos/wild-greens-800.webp 800w, images/photos/wild-greens-1400.webp 1400w, images/photos/wild-greens-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 332px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 32vw, 330px"
                 width="2000"
                 height="1334"
                 alt="Picking a wild green from the field"
@@ -776,14 +820,26 @@
                 decoding="async"
               />
             </figure>
-            <figure style="--ar: 1.4993">
+            <figure style="--ar: 1.4993; grid-area: b">
               <img
-                src="images/photos/tubers-800.webp"
-                srcset="images/photos/tubers-800.webp 800w, images/photos/tubers-1400.webp 1400w, images/photos/tubers-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 332px"
+                src="images/photos/greens-pouch-800.webp"
+                srcset="images/photos/greens-pouch-800.webp 800w, images/photos/greens-pouch-1400.webp 1400w, images/photos/greens-pouch-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 32vw, 330px"
                 width="2000"
                 height="1334"
-                alt="Wild tubers dug up from the field"
+                alt="Venkatalakshmamma filling her makeshift pouch with wild greens"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993; grid-area: c">
+              <img
+                src="images/photos/fallow-field-800.webp"
+                srcset="images/photos/fallow-field-800.webp 800w, images/photos/fallow-field-1400.webp 1400w, images/photos/fallow-field-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 66vw, 678px"
+                width="2000"
+                height="1334"
+                alt="Venkatalakshmamma foraging in a ploughed field"
                 loading="lazy"
                 decoding="async"
               />
@@ -799,12 +855,12 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-row">
-            <figure style="--ar: 1.4993">
+          <div class="mosaic mosaic-hills">
+            <figure style="--ar: 1.4993; grid-area: a">
               <img
                 src="images/photos/kaivara-hill-800.webp"
                 srcset="images/photos/kaivara-hill-800.webp 800w, images/photos/kaivara-hill-1400.webp 1400w, images/photos/kaivara-hill-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 69vw, 697px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 59vw, 601px"
                 width="2000"
                 height="1334"
                 alt="View of the Deccan landscape from Kaivara Hill"
@@ -812,25 +868,23 @@
                 decoding="async"
               />
             </figure>
-            <figure style="--ar: 0.6676">
+            <figure style="--ar: 1.4993; grid-area: b">
               <img
-                src="images/photos/muniyappa-kadiramma-800.webp"
-                srcset="images/photos/muniyappa-kadiramma-800.webp 800w, images/photos/muniyappa-kadiramma-1400.webp 1400w, images/photos/muniyappa-kadiramma-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 31vw, 311px"
+                src="images/photos/hill-cactus-800.webp"
+                srcset="images/photos/hill-cactus-800.webp 800w, images/photos/hill-cactus-1400.webp 1400w, images/photos/hill-cactus-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 29vw, 295px"
                 width="2000"
-                height="2996"
-                alt="Muniyappa and Kadiramma on the rocks of Kaivara Hill"
+                height="1334"
+                alt="Edible cactus growing among the rocks"
                 loading="lazy"
                 decoding="async"
               />
             </figure>
-          </div>
-          <div class="photo-row">
-            <figure style="--ar: 1.4981">
+            <figure style="--ar: 1.4981; grid-area: c">
               <img
                 src="images/photos/hill-berries-800.webp"
                 srcset="images/photos/hill-berries-800.webp 800w, images/photos/hill-berries-1400.webp 1400w, images/photos/hill-berries-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 504px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 29vw, 295px"
                 width="2000"
                 height="1335"
                 alt="A palm holding small red wild berries"
@@ -838,14 +892,14 @@
                 decoding="async"
               />
             </figure>
-            <figure style="--ar: 1.4993">
+            <figure style="--ar: 0.6676; grid-area: d">
               <img
-                src="images/photos/hill-cactus-800.webp"
-                srcset="images/photos/hill-cactus-800.webp 800w, images/photos/hill-cactus-1400.webp 1400w, images/photos/hill-cactus-2000.webp 2000w"
-                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 504px"
+                src="images/photos/muniyappa-kadiramma-800.webp"
+                srcset="images/photos/muniyappa-kadiramma-800.webp 800w, images/photos/muniyappa-kadiramma-1400.webp 1400w, images/photos/muniyappa-kadiramma-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 40vw, 407px"
                 width="2000"
-                height="1334"
-                alt="Edible cactus growing among the rocks"
+                height="2996"
+                alt="Muniyappa and Kadiramma on the rocks of Kaivara Hill"
                 loading="lazy"
                 decoding="async"
               />
