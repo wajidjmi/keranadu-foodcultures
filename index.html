@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Food Cultures - Songs of the Foragers</title>
+    <title>Songs of the Foragers - Food Cultures of Kerenadu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -312,6 +312,87 @@
         z-index: 0;
       } */
 
+      /* Kerenadu introduction (section 1) */
+      .kn-intro p,
+      .photo-story p {
+        font-family: "PT Serif", "Georgia", serif;
+        font-size: 17px;
+        line-height: 1.8;
+        color: #333;
+        text-align: justify;
+        margin-bottom: 15px;
+      }
+
+      /* Divider between the three sections */
+      .section-divider {
+        border: none;
+        border-top: 1px solid #d8c3b3;
+        margin: 45px 0;
+        width: 100%;
+      }
+
+      /* Photo essay (section 3) */
+      .photo-story {
+        margin-bottom: 45px;
+      }
+
+      .photo-story:last-child {
+        margin-bottom: 0;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        margin: 0 0 15px 0;
+      }
+
+      .photo-grid.single {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid figure {
+        margin: 0;
+        background: #f1ebe6;
+      }
+
+      .photo-grid img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        aspect-ratio: 4 / 3;
+      }
+
+      .photo-grid.single img {
+        aspect-ratio: 16 / 9;
+      }
+
+      /* Shown until the photo file is added to images/photos/ */
+      .photo-grid figure.is-missing {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 4 / 3;
+        border: 2px dashed #c9a98f;
+        color: #9b613b;
+        font-size: 13px;
+        text-align: center;
+        padding: 10px;
+      }
+
+      .photo-grid.single figure.is-missing {
+        aspect-ratio: 16 / 9;
+      }
+
+      .photo-grid figure.is-missing img {
+        display: none;
+      }
+
+      .photo-grid figure.is-missing::after {
+        content: "Photo: images/photos/" attr(data-file);
+      }
+
       /* Bottom divider line */
       .songs-bottom-divider {
         border: none;
@@ -394,8 +475,16 @@
           font-size: 26px;
         }
 
-        .songs-text-col p {
+        .songs-text-col p,
+        .songs-text-col .exhibit-note,
+        .kn-intro p,
+        .photo-story p {
           font-size: 15px;
+          text-align: left;
+        }
+
+        .section-divider {
+          margin: 30px 0;
         }
       }
 
@@ -442,9 +531,32 @@
     <div class="songs-page">
       <!-- <p class="page-label">(new webpage)</p> -->
 
-      <h1 class="section-title">Songs of the foragers</h1>
+      <h1 class="section-title">
+        Songs of the Foragers - Food Cultures of Kerenadu
+      </h1>
       <hr class="title-divider" />
 
+      <!-- ===== Section 1: Kerenadu ===== -->
+      <section class="kn-intro">
+        <p>
+          Kerenadu (the land of lakes) usually refers to the region to the
+          northeast and east of Bangalore, mainly Kolar and Chikkaballapur
+          districts of Karnataka. It is part of the semi-arid Deccan plateau,
+          and is often afflicted with droughts. This region was dotted with
+          lakes and tanks, many of which were connected by a network of
+          canals. Community-level management of water for livestock and
+          irrigation by Neeruganti (water managers) facilitated its fair
+          distribution. Yet, many Dalit, Bahujan and Adivasi families were
+          landless. Even after receiving agricultural land in the 1980s, they
+          were unable to farm and continued to depend on wage labour,
+          animal-rearing, foraging, hunting and fishing to meet their food
+          needs.
+        </p>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- ===== Section 2: Research, songs and exhibit ===== -->
       <div class="songs-content-row">
         <!-- Left: Working Paper Cover -->
         <div class="songs-image-col">
@@ -484,11 +596,8 @@
         <!-- Right: Description Text -->
         <div class="songs-text-col">
           <p>
-            Are uncultivated foods, foraged by marginalised communities,
-            remembered fondly? Or are they markers of a bittersweet past, set
-            aside swiftly in favour of mainstream foods? Research conducted in
-            rural Chintamani (Karnataka) in the dry Deccan plateau revealed
-            numerous stories of deprivation and innovation, of the thrill of the
+            Research conducted in rural Chintamani (Karnataka) in Kerenadu
+            revealed numerous stories of deprivation and innovation, of the thrill of the
             hunt and the shame of seeking leftovers. These stories were woven
             into songs, composed and set to tune by two members of the research
             team. Click on the image to the left to read about the research and
@@ -505,15 +614,159 @@
           </span> -->
 
           <p class="exhibit-note">
-            An exhibit of songs, stories and photos from the research is on
+            An exhibit of songs, stories and photos from the research was on
             display at the
-            <a href="https://bengaluru.sciencegallery.com/" target="_blank"
+            <a href="https://calorie.scigalleryblr.org/" target="_blank"
               >Science Gallery</a
-            >, Bengaluru. Videos and audio recordings are available
-            <a href="#" target="_blank">here</a>.
+            >, Bengaluru at its Calorie exhibit during 2025-26. Videos and audio recordings are available
+            <a
+              href="https://calorie.scigalleryblr.org/exhibition?e=songs-of-the-foragers"
+              target="_blank"
+              >here</a
+            >.
           </p>
         </div>
       </div>
+
+      <hr class="section-divider" />
+
+      <!-- ===== Section 3: Photo essay ===== -->
+      <!-- Photo files go in images/photos/ with the names used below -->
+      <section class="photo-essay">
+        <div class="photo-story">
+          <div class="photo-grid single">
+            <figure data-file="pastoralism.jpg">
+              <img
+                src="images/photos/pastoralism.jpg"
+                alt="Pastoralists grazing animals in the grasslands of Kerenadu"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+          </div>
+          <p>
+            Pastoralism is an ancient practice in this dryland region dotted
+            with grasslands, and pastoralists have a deep connection with their
+            animals and knowledge of the land. While grazing their animals, they
+            often forage for wild foods.
+          </p>
+        </div>
+        <div class="photo-story">
+          <div class="photo-grid">
+            <figure data-file="quail-trap.jpg">
+              <img
+                src="images/photos/quail-trap.jpg"
+                alt="Narayanaswamy's quail trap"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+            <figure data-file="fish-basket.jpg">
+              <img
+                src="images/photos/fish-basket.jpg"
+                alt="A basket once used to trap small fish"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+          </div>
+          <p>
+            With hunting no longer permitted, Narayanaswamy’s quail trap is
+            stowed away unused while he reminisces about wild meats of the past.
+            Meanwhile, with streams running dry, a basket used to trap small
+            fish is now a toy to play with.
+          </p>
+        </div>
+        <div class="photo-story">
+          <div class="photo-grid single">
+            <figure data-file="crabs.jpg">
+              <img
+                src="images/photos/crabs.jpg"
+                alt="Sanjay searching for crabs"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+          </div>
+          <p>
+            Crabs are prized for their taste, but are hard to locate. Sanjay
+            remembers entire days searching unsuccessfully for these arachnids -
+            this trip is more fruitful.
+          </p>
+        </div>
+        <div class="photo-story">
+          <div class="photo-grid single">
+            <figure data-file="fallow-field.jpg">
+              <img
+                src="images/photos/fallow-field.jpg"
+                alt="Venkatalakshmamma foraging wild greens in a fallow field"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+          </div>
+          <p>
+            Rains in March-April 2025 gave hope to farmers in Kerenadu, and this
+            field was ploughed early in preparation for the mungaaru (monsoon)
+            crop. By July, the monsoon rains hadn’t arrived, delaying sowing, but
+            sprigs of life had emerged. Venkatalakshmamma, an experienced
+            forager, fills her makeshift pouch with different types of wild
+            greens from this ‘fallow’ field.
+          </p>
+        </div>
+        <div class="photo-story">
+          <div class="photo-grid single">
+            <figure data-file="kaivara-hill.jpg">
+              <img
+                src="images/photos/kaivara-hill.jpg"
+                alt="Muniyappa and Kadiramma on Kaivara Hill"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+          </div>
+          <p>
+            The rocky and seemingly inhospitable hills of the Deccan plateau are
+            home to a range of flora and fauna. A walk up Kaivara Hill with
+            Muniyappa and Kadiramma yields wild fruits and edible cacti, as well
+            as insightful conversations.
+          </p>
+        </div>
+        <div class="photo-story">
+          <div class="photo-grid">
+            <figure data-file="udapakayi.jpg">
+              <img
+                src="images/photos/udapakayi.jpg"
+                alt="Udapakayi or Negarehannu"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+            <figure data-file="majjigehannu.jpg">
+              <img
+                src="images/photos/majjigehannu.jpg"
+                alt="Majjigehannu"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+            <figure data-file="belinahannu.jpg">
+              <img
+                src="images/photos/belinahannu.jpg"
+                alt="Belinahannu"
+                loading="lazy"
+                onerror="this.parentNode.classList.add('is-missing')"
+              />
+            </figure>
+          </div>
+          <p>
+            A wide variety of wild fruits and vegetables can be found in
+            Kerenadu. Some are consumed directly, while others are used for
+            medicinal purposes. Left to right: Udapakayi or Negarehannu,
+            Majjigehannu, Belinahannu.
+          </p>
+        </div>
+      </section>
 
       <hr class="songs-bottom-divider" />
     </div>
@@ -524,7 +777,9 @@
         <div class="row">
           <div class="col-lg-3">
             <h2 class="footer-heading">
-              <a href="#" class="logo">Recovering Food Narratives</a>
+              <a href="https://foodcultures.iitd.ac.in/" class="logo"
+                >The Cultures of Food</a
+              >
             </h2>
           </div>
           <div class="col-lg-6 text-center center">
