@@ -9,7 +9,7 @@ It is a single static page: `index.html` (Bootstrap 4 from a CDN, with CSS inlin
 ```
 index.html            the whole page (HTML + CSS)
 images/               footer logos
-images/photos/        photo-essay images (see KERENADU_CHANGES.md for file names)
+images/photos/        photo-essay images (responsive WebP)
 KERENADU_CHANGES.md   feedback-sheet status and open questions
 ```
 
@@ -34,6 +34,6 @@ After editing `index.html`, refresh the browser to see your changes. Stop the se
 
 Opening `index.html` directly (double-click) also mostly works, but a server is closer to how the live site behaves.
 
-## Adding photos
+## Photos
 
-Put the images in `images/photos/` using the file names listed in `KERENADU_CHANGES.md`. Until a file is added, its slot shows a dashed placeholder with the expected name.
+Photo-essay images are in `images/photos/` as optimised WebP files in three widths. See `KERENADU_CHANGES.md` for how they were made and how to add a new one.

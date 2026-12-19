@@ -340,57 +340,31 @@
         margin-bottom: 0;
       }
 
-      .photo-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      /* Justified rows: each photo keeps its own aspect ratio and all
+         photos in a row share the same height, so nothing is cropped */
+      .photo-row {
+        display: flex;
         gap: 12px;
-        margin: 0 0 15px 0;
+        margin-bottom: 12px;
       }
 
-      .photo-grid.single {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-grid figure {
+      .photo-row figure {
+        flex: var(--ar) 1 0;
+        aspect-ratio: var(--ar);
         margin: 0;
         background: #f1ebe6;
+        overflow: hidden;
       }
 
-      .photo-grid img {
+      .photo-row img {
         display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        aspect-ratio: 4 / 3;
       }
 
-      .photo-grid.single img {
-        aspect-ratio: 16 / 9;
-      }
-
-      /* Shown until the photo file is added to images/photos/ */
-      .photo-grid figure.is-missing {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        aspect-ratio: 4 / 3;
-        border: 2px dashed #c9a98f;
-        color: #9b613b;
-        font-size: 13px;
-        text-align: center;
-        padding: 10px;
-      }
-
-      .photo-grid.single figure.is-missing {
-        aspect-ratio: 16 / 9;
-      }
-
-      .photo-grid figure.is-missing img {
-        display: none;
-      }
-
-      .photo-grid figure.is-missing::after {
-        content: "Photo: images/photos/" attr(data-file);
+      .photo-story p {
+        margin-top: 15px;
       }
 
       /* Bottom divider line */
@@ -485,6 +459,22 @@
 
         .section-divider {
           margin: 30px 0;
+        }
+      }
+
+      @media (max-width: 600px) {
+        /* Stack photos on phones, except rows read left to right */
+        .photo-row:not(.keep) {
+          flex-direction: column;
+        }
+
+        .photo-row:not(.keep) figure {
+          flex: none;
+          width: 100%;
+        }
+
+        .photo-row.keep {
+          gap: 6px;
         }
       }
 
@@ -631,16 +621,32 @@
       <hr class="section-divider" />
 
       <!-- ===== Section 3: Photo essay ===== -->
-      <!-- Photo files go in images/photos/ with the names used below -->
+      <!-- Photos: images/photos/<name>-<width>.webp (800/1400/2000px) -->
       <section class="photo-essay">
         <div class="photo-story">
-          <div class="photo-grid single">
-            <figure data-file="pastoralism.jpg">
+          <div class="photo-row">
+            <figure style="--ar: 1.4993">
               <img
-                src="images/photos/pastoralism.jpg"
-                alt="Pastoralists grazing animals in the grasslands of Kerenadu"
+                src="images/photos/pastoralism-landscape-800.webp"
+                srcset="images/photos/pastoralism-landscape-800.webp 800w, images/photos/pastoralism-landscape-1400.webp 1400w, images/photos/pastoralism-landscape-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 69vw, 698px"
+                width="2000"
+                height="1334"
+                alt="Grassland and a pond in Kerenadu, with animals grazing in the distance"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 0.6667">
+              <img
+                src="images/photos/pastoralism-shepherd-800.webp"
+                srcset="images/photos/pastoralism-shepherd-800.webp 800w, images/photos/pastoralism-shepherd-1400.webp 1400w, images/photos/pastoralism-shepherd-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 31vw, 310px"
+                width="2000"
+                height="3000"
+                alt="A shepherd standing in a grassland"
+                loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
@@ -652,21 +658,29 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-grid">
-            <figure data-file="quail-trap.jpg">
+          <div class="photo-row">
+            <figure style="--ar: 1.4993">
               <img
-                src="images/photos/quail-trap.jpg"
-                alt="Narayanaswamy's quail trap"
+                src="images/photos/quail-trap-800.webp"
+                srcset="images/photos/quail-trap-800.webp 800w, images/photos/quail-trap-1400.webp 1400w, images/photos/quail-trap-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 69vw, 697px"
+                width="2000"
+                height="1334"
+                alt="Narayanaswamy holding his quail trap"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
               />
             </figure>
-            <figure data-file="fish-basket.jpg">
+            <figure style="--ar: 0.6676">
               <img
-                src="images/photos/fish-basket.jpg"
-                alt="A basket once used to trap small fish"
+                src="images/photos/fish-basket-800.webp"
+                srcset="images/photos/fish-basket-800.webp 800w, images/photos/fish-basket-1400.webp 1400w, images/photos/fish-basket-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 31vw, 311px"
+                width="2000"
+                height="2996"
+                alt="A child playing with a basket once used to trap small fish"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
               />
             </figure>
           </div>
@@ -678,13 +692,41 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-grid single">
-            <figure data-file="crabs.jpg">
+          <div class="photo-row">
+            <figure style="--ar: 0.6667">
               <img
-                src="images/photos/crabs.jpg"
-                alt="Sanjay searching for crabs"
+                src="images/photos/crab-pond-800.webp"
+                srcset="images/photos/crab-pond-800.webp 800w, images/photos/crab-pond-1400.webp 1400w, images/photos/crab-pond-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 18vw, 181px"
+                width="2000"
+                height="3000"
+                alt="A pond in Kerenadu, with someone searching along its edge"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/crab-800.webp"
+                srcset="images/photos/crab-800.webp 800w, images/photos/crab-1400.webp 1400w, images/photos/crab-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 41vw, 407px"
+                width="2000"
+                height="1334"
+                alt="Hands holding a small crab"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/fish-cleaning-800.webp"
+                srcset="images/photos/fish-cleaning-800.webp 800w, images/photos/fish-cleaning-1400.webp 1400w, images/photos/fish-cleaning-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 41vw, 407px"
+                width="2000"
+                height="1334"
+                alt="Hands cleaning a freshly caught fish on a rock"
+                loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
@@ -695,13 +737,55 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-grid single">
-            <figure data-file="fallow-field.jpg">
+          <div class="photo-row">
+            <figure style="--ar: 1.4993">
               <img
-                src="images/photos/fallow-field.jpg"
-                alt="Venkatalakshmamma foraging wild greens in a fallow field"
+                src="images/photos/fallow-field-800.webp"
+                srcset="images/photos/fallow-field-800.webp 800w, images/photos/fallow-field-1400.webp 1400w, images/photos/fallow-field-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 100vw, 1020px"
+                width="2000"
+                height="1334"
+                alt="Venkatalakshmamma foraging in a ploughed field"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="photo-row">
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/greens-pouch-800.webp"
+                srcset="images/photos/greens-pouch-800.webp 800w, images/photos/greens-pouch-1400.webp 1400w, images/photos/greens-pouch-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 332px"
+                width="2000"
+                height="1334"
+                alt="Venkatalakshmamma filling her makeshift pouch with wild greens"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/wild-greens-800.webp"
+                srcset="images/photos/wild-greens-800.webp 800w, images/photos/wild-greens-1400.webp 1400w, images/photos/wild-greens-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 332px"
+                width="2000"
+                height="1334"
+                alt="Picking a wild green from the field"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/tubers-800.webp"
+                srcset="images/photos/tubers-800.webp 800w, images/photos/tubers-1400.webp 1400w, images/photos/tubers-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 33vw, 332px"
+                width="2000"
+                height="1334"
+                alt="Wild tubers dug up from the field"
+                loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
@@ -715,13 +799,55 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-grid single">
-            <figure data-file="kaivara-hill.jpg">
+          <div class="photo-row">
+            <figure style="--ar: 1.4993">
               <img
-                src="images/photos/kaivara-hill.jpg"
-                alt="Muniyappa and Kadiramma on Kaivara Hill"
+                src="images/photos/kaivara-hill-800.webp"
+                srcset="images/photos/kaivara-hill-800.webp 800w, images/photos/kaivara-hill-1400.webp 1400w, images/photos/kaivara-hill-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 69vw, 697px"
+                width="2000"
+                height="1334"
+                alt="View of the Deccan landscape from Kaivara Hill"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 0.6676">
+              <img
+                src="images/photos/muniyappa-kadiramma-800.webp"
+                srcset="images/photos/muniyappa-kadiramma-800.webp 800w, images/photos/muniyappa-kadiramma-1400.webp 1400w, images/photos/muniyappa-kadiramma-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 31vw, 311px"
+                width="2000"
+                height="2996"
+                alt="Muniyappa and Kadiramma on the rocks of Kaivara Hill"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="photo-row">
+            <figure style="--ar: 1.4981">
+              <img
+                src="images/photos/hill-berries-800.webp"
+                srcset="images/photos/hill-berries-800.webp 800w, images/photos/hill-berries-1400.webp 1400w, images/photos/hill-berries-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 504px"
+                width="2000"
+                height="1335"
+                alt="A palm holding small red wild berries"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure style="--ar: 1.4993">
+              <img
+                src="images/photos/hill-cactus-800.webp"
+                srcset="images/photos/hill-cactus-800.webp 800w, images/photos/hill-cactus-1400.webp 1400w, images/photos/hill-cactus-2000.webp 2000w"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 504px"
+                width="2000"
+                height="1334"
+                alt="Edible cactus growing among the rocks"
+                loading="lazy"
+                decoding="async"
               />
             </figure>
           </div>
@@ -733,29 +859,41 @@
           </p>
         </div>
         <div class="photo-story">
-          <div class="photo-grid">
-            <figure data-file="udapakayi.jpg">
+          <div class="photo-row keep">
+            <figure style="--ar: 1.0000">
               <img
-                src="images/photos/udapakayi.jpg"
-                alt="Udapakayi or Negarehannu"
+                src="images/photos/udapakayi-800.webp"
+                srcset="images/photos/udapakayi-800.webp 800w, images/photos/udapakayi-1400.webp 1400w, images/photos/udapakayi-2000.webp 2000w"
+                sizes="(max-width: 600px) 33vw, (max-width: 1100px) 33vw, 332px"
+                width="2000"
+                height="2000"
+                alt="Udapakayi, also called Negarehannu"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
               />
             </figure>
-            <figure data-file="majjigehannu.jpg">
+            <figure style="--ar: 1.0000">
               <img
-                src="images/photos/majjigehannu.jpg"
+                src="images/photos/majjigehannu-800.webp"
+                srcset="images/photos/majjigehannu-800.webp 800w, images/photos/majjigehannu-1400.webp 1400w, images/photos/majjigehannu-2000.webp 2000w"
+                sizes="(max-width: 600px) 33vw, (max-width: 1100px) 33vw, 332px"
+                width="2000"
+                height="2000"
                 alt="Majjigehannu"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
               />
             </figure>
-            <figure data-file="belinahannu.jpg">
+            <figure style="--ar: 1.0000">
               <img
-                src="images/photos/belinahannu.jpg"
+                src="images/photos/belinahannu-800.webp"
+                srcset="images/photos/belinahannu-800.webp 800w, images/photos/belinahannu-1400.webp 1400w, images/photos/belinahannu-2000.webp 2000w"
+                sizes="(max-width: 600px) 33vw, (max-width: 1100px) 33vw, 332px"
+                width="2000"
+                height="2000"
                 alt="Belinahannu"
                 loading="lazy"
-                onerror="this.parentNode.classList.add('is-missing')"
+                decoding="async"
               />
             </figure>
           </div>
