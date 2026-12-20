@@ -334,8 +334,39 @@
       }
 
       /* Photo essay (section 3) */
+      .gallery-header {
+        background: #f7efe8;
+        border: 1px solid #e6d5c8;
+        border-top: 4px solid #c2185b;
+        border-radius: 6px;
+        padding: 24px 28px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .gallery-title {
+        font-family: "PT Serif", "Georgia", serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #c2185b;
+        margin: 0 0 6px 0;
+      }
+
+      .gallery-credit {
+        font-family: "PT Serif", "Georgia", serif;
+        font-size: 17px;
+        font-style: italic;
+        color: #6b4a33;
+        margin: 0;
+      }
+
       .photo-story {
-        margin-bottom: 45px;
+        background: #fffaf6;
+        border: 1px solid #e6d5c8;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        margin-bottom: 30px;
       }
 
       .photo-story:last-child {
@@ -367,6 +398,7 @@
 
       .photo-story p {
         margin-top: 15px;
+        margin-bottom: 0;
         text-align: center;
       }
 
@@ -465,17 +497,8 @@
       }
 
       .footer-heading {
-        padding-top: 50px;
-      }
-
-      .footer-image {
-        padding: 15px;
-        max-height: 115px;
-        width: auto;
-      }
-
-      .image-dbl img {
-        padding-block: 25px;
+        padding: 40px 0;
+        margin: 0;
       }
 
       /* ========== RESPONSIVE ========== */
@@ -522,6 +545,22 @@
           font-size: 15px;
         }
 
+        .gallery-header {
+          padding: 18px 16px;
+        }
+
+        .gallery-title {
+          font-size: 24px;
+        }
+
+        .gallery-credit {
+          font-size: 15px;
+        }
+
+        .photo-story {
+          padding: 12px;
+        }
+
         .section-divider {
           margin: 30px 0;
         }
@@ -563,10 +602,6 @@
         .footer-container {
           padding-left: 10px;
           padding-right: 10px;
-        }
-
-        .footer-image {
-          padding: 10px 0;
         }
       }
     </style>
@@ -705,6 +740,12 @@
       <!-- Photos: images/photos/<name>-<width>.webp (800/1400/2000px) -->
       <!-- Layout follows the Google Doc -->
       <section class="photo-essay">
+        <div class="gallery-header">
+          <h2 class="gallery-title">Photo Gallery</h2>
+          <p class="gallery-credit">
+            Photo essays designed and produced by Dipti Desai
+          </p>
+        </div>
         <div class="photo-story">
           <div class="photo-row">
             <figure style="--ar: 0.6667">
@@ -975,31 +1016,6 @@
                 >The Cultures of Food</a
               >
             </h2>
-          </div>
-          <div class="col-lg-6 text-center center">
-            <img src="images/iiitb.png" class="iitdl footer-image" />
-            <img src="images/wai.png" class="wai footer-image" />
-            <img src="images/iit.png" class="iitbl footer-image" />
-            <div class="row">
-              <div class="col-lg-12 text-center center">
-                <h6>
-                  Researched and curated by: <br />IIT Delhi, Sangtin, IIIT
-                  Bangalore
-                </h6>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-3 text-center center">
-            <div class="image-dbl">
-              <img src="images/designbekulogo.png" class="dbl footer-image" />
-            </div>
-            <div class="row">
-              <div class="col-lg-12 text-center center">
-                <h6 class="dbl-text">
-                  Designed and developed by: <br />Design Beku
-                </h6>
-              </div>
-            </div>
           </div>
         </div>
       </div>
